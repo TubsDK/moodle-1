@@ -37182,7 +37182,7 @@ img.userpicture {
 }
 
 .path-mod-assign [data-region=grading-navigation-panel] {
-  height: 85px;
+  height: 5.3125rem;
 }
 
 @media (max-width: 767px) {
