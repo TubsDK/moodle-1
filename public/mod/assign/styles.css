@@ -345,14 +345,15 @@
 
 .path-mod-assign [data-region="user-selector"] .alignment {
     float: right;
-    width: 320px;
+    width: 20rem;
+    max-width: 100%;
     text-align: center;
-    margin-top: 7px;
+    margin-top: 0.4375rem;
 }
 
 .path-mod-assign [data-region="user-selector"] [data-action="previous-user"],
 .path-mod-assign [data-region="user-selector"] [data-action="next-user"] {
-    font-size: 26px;
+    font-size: 1.625rem;
 }
 
 .path-mod-assign [data-region="user-selector"] [data-action="next-user"] {
@@ -361,6 +362,11 @@
 
 .path-mod-assign [data-region="user-selector"] .alignment input {
     margin-bottom: 5px;
+}
+
+.path-mod-assign [data-region="user-selector"] .alignment .form-autocomplete-input,
+.path-mod-assign [data-region="user-selector"] .alignment .form-autocomplete-input input {
+    max-width: 100%;
 }
 
 .path-mod-assign [data-region="user-selector"] .alignment .form-autocomplete-downarrow {
@@ -457,6 +463,11 @@
     text-decoration: none;
 }
 
+/* The details must be allowed to shrink below the width of their text, or the text cannot be truncated. */
+.path-mod-assign [data-region="user-info"] .user-summary-details {
+    min-width: 0;
+}
+
 .path-mod-assign [data-region="user-info"] .img-rounded {
     display: block;
     float: left;
@@ -485,7 +496,7 @@
 
 .path-mod-assign [data-region="review-panel"] {
     position: absolute;
-    top: 85px;
+    top: 5.3125rem;
     bottom: 60px;
     left: 0;
     right: calc(100% - var(--mod-assign-panel-split));
@@ -610,7 +621,7 @@
 
 .path-mod-assign [data-region="resizer"] {
     position: absolute;
-    top: 85px;
+    top: 5.3125rem;
     bottom: 60px;
     left: var(--mod-assign-panel-split);
     width: 5px;
@@ -638,7 +649,7 @@
 
 .path-mod-assign [data-region="grade-panel"] {
     position: absolute;
-    top: 85px;
+    top: 5.3125rem;
     bottom: 60px;
     right: 0;
     left: var(--mod-assign-panel-split);
@@ -1196,6 +1207,7 @@
         display: inline-block;
         margin: 0 auto;
         height: auto;
+        max-width: 100%;
     }
 
     .path-mod-assign [data-region="user-selector"] .alignment {
