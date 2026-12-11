@@ -19,6 +19,9 @@
 
     Shown when the real data for a user has been loaded. Display in the top left corner.
 
+    The grading navigation panel has a fixed height, so every line is a single line that is
+    truncated with an ellipsis (the full value is in the title attribute).
+
     Classes required for JS:
     * none
 
@@ -31,33 +34,36 @@
     Example context (json):
     {
         "id": "5",
+        "courseid": "2",
         "fullname": "Mr T",
         "hasidentity": true,
         "identity": "t@example.org, T",
-        "profileimageurl": "https://moodle.org/pix/u/f3.png"
+        "profileimageurl": "https://moodle.org/pix/u/f3.png",
+        "duedate": 1767225600,
+        "duedatestr": "Thursday, 1 January 2026, 12:00 AM"
     }
 }}
-<h4>
-    {{^blindmarking}}
-        <a href="{{globals.config.wwwroot}}/user/view.php?id={{id}}&course={{courseid}}">
-    {{/blindmarking}}
+<div class="d-flex align-items-center">
     {{#profileimageurl}}
-        <img src="{{profileimageurl}}" class="img-rounded" height="40" alt=""/>
+        <img src="{{profileimageurl}}" class="userpicture rounded-circle flex-shrink-0 me-2" width="40" height="40" alt=""/>
     {{/profileimageurl}}
-    {{fullname}}
-    {{#hasidentity}}
-        <em class='nowrap'>
-            <small title="{{identity}}">{{identity}}</small>
-        </em>
-    {{/hasidentity}}
-    {{#duedate}}
-        <em class='nowrap'>
-            <small title="{{#str}}duedatecolon, mod_assign, {{duedatestr}}{{/str}}">
+    <div class="user-summary-details">
+        <h4 class="h5 mb-0">
+            {{^blindmarking}}
+                <a class="aalink d-inline-block mw-100 text-truncate align-top"
+                    href="{{globals.config.wwwroot}}/user/view.php?id={{id}}&course={{courseid}}" title="{{fullname}}">{{fullname}}</a>
+            {{/blindmarking}}
+            {{#blindmarking}}
+                <span class="d-inline-block mw-100 text-truncate align-top" title="{{fullname}}">{{fullname}}</span>
+            {{/blindmarking}}
+        </h4>
+        {{#hasidentity}}
+            <div class="small text-body-secondary text-truncate" title="{{identity}}">{{identity}}</div>
+        {{/hasidentity}}
+        {{#duedate}}
+            <div class="small text-body-secondary text-truncate" title="{{#str}}duedatecolon, mod_assign, {{duedatestr}}{{/str}}">
                 {{#str}}duedatecolon, mod_assign, {{duedatestr}}{{/str}}
-            </small>
-        </em>
-    {{/duedate}}
-    {{^blindmarking}}
-        </a>
-    {{/blindmarking}}
-</h4>
+            </div>
+        {{/duedate}}
+    </div>
+</div>
