@@ -1628,8 +1628,10 @@ $popout-header-height: 4rem;
     margin-top: 0;
 }
 
+// In rem, not px, so the header grows with the user's font size. Keep in step with
+// the "top" of the panels below it in mod/assign/styles.css.
 .path-mod-assign [data-region="grading-navigation-panel"] {
-    height: 85px;
+    height: 5.3125rem;
 }
 
 @media (max-width: 767px) {
